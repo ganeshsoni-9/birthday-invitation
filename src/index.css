@@ -1,0 +1,237 @@
+/* =========================================================
+   ROYAL CINEMATIC BIRTHDAY — GLOBAL DESIGN SYSTEM
+   ========================================================= */
+
+:root {
+  /* --- Palette --- */
+  --midnight: #070606;
+  --burgundy: #351017;
+  --maroon: #541923;
+  --brown: #211512;
+  --gold: #c8a35d;
+  --gold-warm: #e2c477;
+  --cream: #f5ebdd;
+
+  /* derived / utility */
+  --gold-soft: rgba(200, 163, 93, 0.35);
+  --gold-faint: rgba(200, 163, 93, 0.14);
+  --cream-dim: rgba(245, 235, 221, 0.72);
+  --cream-faint: rgba(245, 235, 221, 0.45);
+  --black-veil: rgba(5, 4, 4, 0.6);
+
+  /* type */
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* rhythm */
+  --section-pad-y: clamp(5rem, 12vw, 9rem);
+  --content-max: 1180px;
+  --ease-royal: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--midnight);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+#root {
+  position: relative;
+  min-height: 100vh;
+  background: var(--midnight);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  margin: 0;
+  color: var(--cream);
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--gold-soft);
+  color: var(--midnight);
+}
+
+/* --- focus states (accessibility) --- */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 1px solid var(--gold-warm);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* --- scrollbar, subtle & royal --- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--midnight);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--maroon), var(--brown));
+  border-radius: 6px;
+  border: 2px solid var(--midnight);
+}
+
+/* =========================================================
+   FILM GRAIN — cinematic texture, not visible noise
+   ========================================================= */
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grainShift 8s steps(8) infinite;
+}
+
+@keyframes grainShift {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-1%, 1%); }
+  50% { transform: translate(1%, -1%); }
+  75% { transform: translate(-1%, -1%); }
+}
+
+/* =========================================================
+   VIGNETTE
+   ========================================================= */
+.vignette {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  box-shadow: inset 0 0 18vw 2vw rgba(0, 0, 0, 0.72);
+}
+
+/* =========================================================
+   SHARED LAYOUT UTILITIES
+   ========================================================= */
+.section {
+  position: relative;
+  width: 100%;
+  padding: var(--section-pad-y) 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.section-inner {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.eyebrow::before,
+.eyebrow::after {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.eyebrow::after {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.section-heading {
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+  font-weight: 300;
+  color: var(--cream);
+  margin-top: 1.1rem;
+  letter-spacing: 0.01em;
+}
+
+.gold-text {
+  background: linear-gradient(120deg, var(--gold) 10%, var(--gold-warm) 45%, var(--cream) 55%, var(--gold) 90%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.serif-italic {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.hairline {
+  width: 1px;
+  background: linear-gradient(var(--gold-soft), transparent);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
